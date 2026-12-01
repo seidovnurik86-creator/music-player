@@ -1,14 +1,14 @@
 Music Player Web App
 
-Project structure:
-- server.js: Node.js/Express backend and YouTube Music API endpoints
-- public/index.html: website interface
+Project structure (all files must be uploaded to the repository root):
+- server.js: Node.js / Express backend
 - package.json: dependencies and start script
+- public/index.html: frontend
 
-Run locally:
-1. Install Node.js version 22.22.2 or newer.
-2. In the project directory run: npm install
-3. Run: npm start
-4. Open http://localhost:3000
+Deploy on Render as a Web Service:
+- Root Directory: leave blank
+- Build Command: npm install
+- Start Command: npm start
 
-The server requires internet access to query YouTube Music and fetch audio streams.
+Node.js 22.22.2 or newer.
+The server requires internet access to query YouTube Music and fetch streams.

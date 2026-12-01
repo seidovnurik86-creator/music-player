@@ -331,19 +331,7 @@ app.get('/api/search', async (req, res) => {
       }
     }
 
-    const results = sections.flatMap(section => section.items || []).map(item => ({
-      name: item.title,
-      artist_name: (item.artists || []).map(a => a.name).filter(Boolean).join(', ') || item.subtitle || 'Unknown artist',
-      album_name: item.album?.name || 'Single',
-      album_image: item.thumbnail || '',
-      image: item.thumbnail || '',
-      duration: item.durationSeconds || 0,
-      youtubeId: item.videoId || (item.type === 'song' ? item.id : ''),
-      source: 'YouTube Music',
-      id: item.videoId || item.id,
-      type: item.type
-    }));
-    res.json({ results, sections });
+    res.json({ sections });
   } catch (err) {
     console.error('Search error:', err);
     res.status(500).json({ error: err.message || 'Ошибка поиска' });
